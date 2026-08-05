@@ -1,0 +1,32 @@
+{
+  "simulated_sources": [
+    {
+      "name": "line-1-plc",
+      "values": {
+        "SpeedTenths": 423,
+        "Running": true,
+        "Recipe": 7,
+        "UnusedTag": 99
+      }
+    }
+  ],
+  "mappings": [
+    {
+      "source": "line-1-plc",
+      "tag": "SpeedTenths",
+      "output": "line.1.speed_fpm",
+      "scale": 0.1
+    },
+    {
+      "source": "line-1-plc",
+      "tag": "Running",
+      "output": "line.1.running"
+    },
+    {
+      "source": "line-1-plc",
+      "tag": "Recipe",
+      "output": "line.1.recipe"
+    }
+  ]
+}
+
