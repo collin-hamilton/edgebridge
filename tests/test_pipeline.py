@@ -35,10 +35,13 @@ class PipelineTests(unittest.TestCase):
             self.assertEqual(1, pipeline.flush(RecordingSink(fail=True))["pending"])
             queue.connection.close()
             reopened = DurableQueue(path)
-            self.assertEqual(1, reopened.count())
-            sink = RecordingSink()
-            Pipeline(reopened, []).flush(sink)
-            self.assertEqual(True, sink.payloads[0]["value"])
+            try:
+                self.assertEqual(1, reopened.count())
+                sink = RecordingSink()
+                Pipeline(reopened, []).flush(sink)
+                self.assertEqual(True, sink.payloads[0]["value"])
+            finally:
+                reopened.connection.close()
 
     def test_unmapped_reading_is_counted(self) -> None:
         pipeline = Pipeline(DurableQueue(":memory:"), [])

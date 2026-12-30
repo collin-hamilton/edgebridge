@@ -75,13 +75,12 @@ class OpcUaSource:
         self.name, self.endpoint, self.nodes = name, endpoint, nodes
 
     def poll(self) -> Iterable[Reading]:
-        from opcua import Client
+        from asyncua.sync import Client
 
         captured_at = _time()
-        client = Client(self.endpoint)
-        client.connect()
-        try:
-            return [Reading(self.name, tag, client.get_node(node).get_value(), captured_at) for tag, node in self.nodes.items()]
-        finally:
-            client.disconnect()
+        with Client(self.endpoint) as client:
+            return [
+                Reading(self.name, tag, client.get_node(node).read_value(), captured_at)
+                for tag, node in self.nodes.items()
+            ]
 
